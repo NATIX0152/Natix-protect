@@ -1,0 +1,17 @@
+{
+  "name": "natix-protect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Discord anti-raid, anti-nuke et anti-spam, configuré avec +setup",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0"
+  }
+}

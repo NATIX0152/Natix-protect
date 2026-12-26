@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natix Protect</title>
+<meta name="description" content="Bot Discord anti-raid, anti-nuke et anti-spam. Une seule commande : +setup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a36' d='M16 1 29 6v10c0 8-6 13-13 15C9 29 3 24 3 16V6z'/%3E%3Cpath fill='none' stroke='%23240d12' stroke-width='4' d='M10 22V11l12 11V11'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hot:#ff5a36;--dark:#240d12;--bg:light-dark(#fff,#1b0a0e);--ink:light-dark(#240d12,#ffece6);--soft:light-dark(#ffe3da,#38161b);--line:light-dark(#240d1226,#ffece626)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,56px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:22px;line-height:1.2;margin:0 0 8px}
+p{margin:0;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+code{font:500 .92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.hero{background:var(--hot);color:var(--dark);padding-top:20px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,5vw,64px);font-weight:500}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin-right:auto}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:20px;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--dark);color:#fff;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:10px}
+.btn:hover{background:#451b23}
+.hint{font-size:15px;margin-top:12px}
+/* Fenêtre Discord */
+.win{background:#313338;color:#dbdee1;border-radius:12px;box-shadow:14px 14px 0 #c93815;font:15px/1.45 "Noto Sans",system-ui,sans-serif;overflow:hidden}
+.top{padding:12px 16px;border-bottom:1px solid #26272b;font-weight:600;color:#fff}
+.feed{padding:14px 16px 0}
+.who{color:#fff;font-weight:600}.app{background:#5865f2;color:#fff;font-size:13px;border-radius:4px;padding:0 5px;margin-left:4px}
+.embed{background:#2b2d31;border-left:4px solid #3ba55d;border-radius:4px;padding:12px;margin:6px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats b{display:block;color:#fff;font-size:14px}.stats span{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.win button,.win select{font:500 14px/1.2 inherit;font-family:inherit;min-height:44px;border:0;border-radius:6px;color:#fff;padding:8px 12px;cursor:pointer}
+.win select{width:100%;background:#1e1f22;font-size:16px;margin-bottom:10px}
+.on{background:#23804a}.off{background:#c9353a}.sim{background:#4e5058}.win button:hover{filter:brightness(1.12)}
+.log{background:#2b2d31;padding:12px 16px 14px;min-height:112px}
+.log p{margin-top:4px}
+/* Sections */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.three svg{display:block;width:100%;height:auto;margin-bottom:18px;background:#ffe3da;border-radius:12px}
+.soft{background:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px}
+th,td{text-align:left;padding:14px 8px 14px 0;border-bottom:1px solid var(--line)}
+td{font-variant-numeric:tabular-nums}thead th{font-size:16px}
+ol{margin:32px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.big{font:700 clamp(30px,4vw,44px)/1 ui-monospace,Menlo,Consolas,monospace;display:block;margin-bottom:16px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:20px;padding:18px 0}details p{padding-bottom:20px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+footer{background:var(--hot);color:var(--dark)}footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+@media(max-width:860px){.cols,.faq,.three,ol{grid-template-columns:minmax(0,1fr)}.three svg{max-width:420px}}
+@media(max-width:600px){table{font-size:15px}.win{box-shadow:6px 6px 0 #c93815}.links{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <nav>
+    <span class="logo"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#240d12" d="M16 1 29 6v10c0 8-6 13-13 15C9 29 3 24 3 16V6z"/><path fill="none" stroke="#ff5a36" stroke-width="4" d="M10 22V11l12 11V11"/></svg>Natix Protect</span>
+    <a class="links" href="#protections">Protections</a><a class="links" href="#installer">Installation</a><a class="links" href="#questions">Questions</a>
+  </nav>
+  <div class="cols">
+    <div>
+      <h1>Protège ton serveur Discord avec une seule commande</h1>
+      <p class="lead">Écris <code>+setup</code>. L'anti-raid, l'anti-nuke et l'anti-spam s'activent, et tout se règle dans le même message.</p>
+      <a class="btn invite" href="#installer">Ajouter à Discord</a>
+      <p class="hint">Essaie le panneau : c'est une démo du message que le bot t'envoie.</p>
+    </div>
+    <div class="win">
+      <div class="top"># général</div>
+      <div class="feed">
+        <div><span class="who">Toi</span><br>+setup</div>
+        <div style="margin-top:10px"><span class="who">Natix Protect</span><span class="app">APP</span></div>
+        <div class="embed"><b class="who">La protection est réglée</b><div class="stats" id="stats"></div></div>
+        <div class="row" id="toggles"></div>
+        <select id="level" aria-label="Sensibilité"><option value="low">Sensibilité : Faible</option><option value="medium" selected>Sensibilité : Moyenne</option><option value="high">Sensibilité : Élevée</option></select>
+        <div class="row" id="sims"></div>
+      </div>
+      <div class="log" aria-live="polite"><span class="who"># natix-logs</span><p id="log">Lance une attaque ci-dessus pour voir la réaction du bot.</p></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="protections"><div class="in">
+  <h2>Trois attaques, trois réactions</h2>
+  <div class="three">
+    <div><svg viewBox="0 0 320 180" aria-hidden="true"><g fill="#ff5a36"><circle cx="38" cy="50" r="15"/><path d="M12 92a26 24 0 0 1 52 0z"/><circle cx="96" cy="86" r="15"/><path d="M70 128a26 24 0 0 1 52 0z"/><circle cx="40" cy="126" r="15"/><path d="M14 168a26 24 0 0 1 52 0z"/></g><path fill="#240d12" d="M168 22h20v140h-20z"/><path fill="#5b2029" d="M188 22h8v140h-8z"/><path fill="#8d3a2a" d="M222 74h70v88h-70z"/><path fill="#c4553a" d="m212 78 45-40 45 40z"/><path fill="#ffe3da" d="M248 118h18v44h-18z"/></svg>
+      <h3>Anti-raid</h3><p>Trop d'arrivées d'un coup : la vague est expulsée ou bannie, les invitations sont mises en pause et la porte reste fermée 5 minutes.</p></div>
+    <div><svg viewBox="0 0 320 180" aria-hidden="true"><g fill="#240d12"><rect x="28" y="26" width="200" height="28" rx="6"/><rect x="28" y="126" width="200" height="28" rx="6"/></g><rect x="28" y="76" width="200" height="28" rx="6" fill="none" stroke="#ff5a36" stroke-width="4" stroke-dasharray="9 7"/><g fill="#ffe3da"><rect x="42" y="37" width="96" height="6" rx="3"/><rect x="42" y="137" width="120" height="6" rx="3"/></g><path fill="none" stroke="#ff5a36" stroke-width="11" d="M296 90a26 26 0 1 1-9-20"/><path fill="#ff5a36" d="m300 52-2 34-30-14z"/></svg>
+      <h3>Anti-nuke</h3><p>Suppressions, bannissements ou créations en série : l'auteur est banni, puis les salons et les rôles supprimés sont recréés avec leurs permissions.</p></div>
+    <div><svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#f3a48f" d="M96 18h196v64H140l-20 18V82H96z"/><path fill="#ff5a36" d="M62 48h196v64H106l-20 18v-18H62z"/><path fill="#240d12" d="M28 78h196v64H72l-20 18v-18H28z"/><path stroke="#ffe3da" stroke-width="8" stroke-linecap="round" d="M50 100h130M50 120h84"/><circle cx="256" cy="132" r="30" fill="#ffe3da" stroke="#240d12" stroke-width="9"/><path stroke="#240d12" stroke-width="9" d="m236 152 40-40"/></svg>
+      <h3>Anti-spam</h3><p>Flood, message répété ou mentions en masse : les messages sont effacés et le membre passe 10 minutes en sourdine.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>Tu choisis la sensibilité</h2>
+  <table><thead><tr><th>Le bot réagit à</th><th>Faible</th><th>Moyenne</th><th>Élevée</th></tr></thead><tbody id="limits"></tbody></table>
+</div></section>
+
+<section class="band" id="installer"><div class="in">
+  <h2>Prêt en trois gestes</h2>
+  <ol>
+    <li><span class="big">Ajoute</span><p>Invite le bot et accepte la permission Administrateur. Elle lui sert à bannir et à recréer ce qui a été détruit.</p></li>
+    <li><span class="big">Monte</span><p>Dans Paramètres du serveur, Rôles, place le rôle du bot tout en haut. Il ne peut pas sanctionner quelqu'un placé au-dessus de lui.</p></li>
+    <li><span class="big">+setup</span><p>Écris la commande dans un salon. Ajoute ensuite tes autres bots de modération à la liste de confiance.</p></li>
+  </ol>
+</div></section>
+
+<section class="band soft" id="questions"><div class="in faq">
+  <h2>Bon à savoir</h2>
+  <div>
+    <details open><summary>Qui peut utiliser +setup&nbsp;?</summary><p>Seulement le propriétaire du serveur. Un administrateur piraté ne peut donc pas couper la protection.</p></details>
+    <details><summary>Que ne peut pas récupérer le bot&nbsp;?</summary><p>Les messages des salons supprimés sont perdus, et les rôles recréés doivent être redonnés aux membres.</p></details>
+    <details><summary>Mes modérateurs risquent-ils un ban&nbsp;?</summary><p>Oui, s'ils font trop d'actions sensibles en 15 secondes. Mets les personnes sûres dans la liste de confiance : elles ne sont jamais sanctionnées.</p></details>
+    <details><summary>Et si beaucoup de vrais membres arrivent&nbsp;?</summary><p>Refais <code>+setup</code> et clique sur « Arrêter le mode raid ». Tu peux aussi baisser la sensibilité ou couper l'anti-raid avant un évènement.</p></details>
+    <details><summary>Quelles données sont gardées&nbsp;?</summary><p>Les réglages du serveur : salon de logs, liste de confiance et options. Les messages sont analysés en mémoire pendant quelques secondes et ne sont pas enregistrés.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><h2>Protège ton serveur</h2><a class="btn invite" href="#installer">Ajouter à Discord</a></div></footer>
+
+<script>{
+// Colle ici l'Application ID du bot (Discord Developer Portal > General Information).
+const CLIENT_ID = '';
+
+if (CLIENT_ID) for (const a of document.querySelectorAll('.invite'))
+  a.href = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&scope=bot&permissions=8`;
+
+// Mêmes valeurs que LEVELS dans src/common.js.
+const LEVELS = {
+  low: { joins: 12, actions: 6, messages: 8, duplicates: 6, mentions: 10 },
+  medium: { joins: 8, actions: 4, messages: 6, duplicates: 5, mentions: 6 },
+  high: { joins: 5, actions: 3, messages: 4, duplicates: 4, mentions: 4 },
+};
+const $ = (id) => document.getElementById(id);
+$('limits').innerHTML = [['Arrivées en 10 s', 'joins'], ['Actions sensibles en 15 s', 'actions'], ['Messages en 5 s', 'messages'], ['Messages identiques en 15 s', 'duplicates'], ['Mentions dans un message', 'mentions']]
+  .map(([label, k]) => `<tr><th scope="row">${label}</th>${Object.values(LEVELS).map((l) => `<td>${l[k]}</td>`).join('')}</tr>`).join('');
+
+const MODS = [
+  { name: 'Anti-raid', on: true, stat: (l) => `${l.joins} arrivées en 10 s`, sim: 'Lancer un raid',
+    hit: (l) => `Raid bloqué : ${l.joins} arrivées en moins de 10 s, ${l.joins} membres expulsés. Invitations en pause.`, miss: 'Anti-raid désactivé : tous les comptes sont entrés.' },
+  { name: 'Anti-nuke', on: true, stat: (l) => `${l.actions} actions en 15 s`, sim: 'Lancer un nuke',
+    hit: (l) => `Nuke détecté après ${l.actions} suppressions. Compte banni, ${l.actions} salons recréés.`, miss: 'Anti-nuke désactivé : les salons sont perdus.' },
+  { name: 'Anti-spam', on: true, stat: (l) => `${l.messages} messages en 5 s`, sim: 'Lancer un spam',
+    hit: (l) => `Spam bloqué : ${l.messages} messages effacés, membre en sourdine 10 minutes.`, miss: 'Anti-spam désactivé : le salon est inondé.' },
+];
+const level = () => LEVELS[$('level').value];
+function draw() {
+  $('stats').innerHTML = MODS.map((m) => `<div><b>${m.on ? '🟢' : '🔴'} ${m.name}</b><span>${m.stat(level())}</span></div>`).join('');
+  [...$('toggles').children].forEach((b, i) => {
+    b.className = MODS[i].on ? 'on' : 'off';
+    b.textContent = `${MODS[i].name} : ${MODS[i].on ? 'activé' : 'désactivé'}`;
+  });
+}
+MODS.forEach((m, i) => {
+  $('toggles').innerHTML += `<button type="button" id="t${i}"></button>`;
+  $('sims').innerHTML += `<button type="button" class="sim" id="s${i}">${m.sim}</button>`;
+});
+MODS.forEach((m, i) => {
+  $(`t${i}`).onclick = () => { m.on = !m.on; draw(); };
+  $(`s${i}`).onclick = () => { $('log').textContent = m.on ? m.hit(level()) : m.miss; };
+});
+$('level').onchange = draw;
+draw();
+}</script>
+</body>
+</html>
